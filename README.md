@@ -1,5 +1,7 @@
 # Mosaico
 
+**Español** · [English](README.en.md)
+
 App libre de macOS para acomodar ventanas en más divisiones que las del sistema: tercios, sextos,
 ⅔ + ⅓ y las distribuciones que tú crees. También funciona con el iPad como segunda pantalla.
 
@@ -147,7 +149,7 @@ open -a Mosaico --args -AppleLanguages "(fr)"
 - `App/`: panel, editor, atajo y movimiento de ventanas.
 - `Tests/`: comprobaciones de `Core/`.
 - `Recursos/`: icono, `Info.plist` y traducciones (`<idioma>.lproj/Localizable.strings`).
-- `docs/capturas/`: capturas del manual.
+- `docs/capturas/`: capturas del manual (`en/` para el manual en inglés).
 
 Para correr las pruebas:
 
