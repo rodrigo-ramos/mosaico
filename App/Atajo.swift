@@ -10,7 +10,7 @@ struct Shortcut {
         Shortcut(name: "⌃⌥M", keyCode: kVK_ANSI_M, modifiers: controlKey | optionKey),
         Shortcut(name: "⌃⌥V", keyCode: kVK_ANSI_V, modifiers: controlKey | optionKey),
         Shortcut(name: "⌃⌥⌘M", keyCode: kVK_ANSI_M, modifiers: controlKey | optionKey | cmdKey),
-        Shortcut(name: "⌃⌥Espacio", keyCode: kVK_Space, modifiers: controlKey | optionKey),
+        Shortcut(name: "⌃⌥" + String(localized: "Espacio"), keyCode: kVK_Space, modifiers: controlKey | optionKey),
     ]
 }
 

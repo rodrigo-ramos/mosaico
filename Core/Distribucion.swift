@@ -199,20 +199,20 @@ extension Node {
 
 extension Layout {
     static let presets: [Layout] = [
-        Layout(id: "completa", name: "Completa", root: .zone()),
-        Layout(id: "mitades", name: "Mitades", root: .columns([.zone(), .zone()])),
-        Layout(id: "tercios", name: "Tercios", root: .columns([.zone(), .zone(), .zone()])),
-        Layout(id: "cuatro-columnas", name: "4 columnas", root: .columns([.zone(), .zone(), .zone(), .zone()])),
+        Layout(id: "completa", name: String(localized: "Completa"), root: .zone()),
+        Layout(id: "mitades", name: String(localized: "Mitades"), root: .columns([.zone(), .zone()])),
+        Layout(id: "tercios", name: String(localized: "Tercios"), root: .columns([.zone(), .zone(), .zone()])),
+        Layout(id: "cuatro-columnas", name: String(localized: "4 columnas"), root: .columns([.zone(), .zone(), .zone(), .zone()])),
         Layout(id: "dos-tercios-izq", name: "⅔ + ⅓", root: .columns([.zone(2), .zone()])),
         Layout(id: "dos-tercios-der", name: "⅓ + ⅔", root: .columns([.zone(), .zone(2)])),
         Layout(id: "centro", name: "¼ + ½ + ¼", root: .columns([.zone(), .zone(2), .zone()])),
-        Layout(id: "principal", name: "⅔ + 2 apiladas", root: .columns([.zone(2), .rows([.zone(), .zone()])])),
-        Layout(id: "cuartos", name: "Cuartos", root: .columns([.rows([.zone(), .zone()]), .rows([.zone(), .zone()])])),
-        Layout(id: "sextos", name: "Sextos", root: .columns([
+        Layout(id: "principal", name: String(localized: "⅔ + 2 apiladas"), root: .columns([.zone(2), .rows([.zone(), .zone()])])),
+        Layout(id: "cuartos", name: String(localized: "Cuartos"), root: .columns([.rows([.zone(), .zone()]), .rows([.zone(), .zone()])])),
+        Layout(id: "sextos", name: String(localized: "Sextos"), root: .columns([
             .rows([.zone(), .zone()]), .rows([.zone(), .zone()]), .rows([.zone(), .zone()]),
         ])),
-        Layout(id: "filas", name: "2 filas", root: .rows([.zone(), .zone()])),
-        Layout(id: "tres-filas", name: "3 filas", root: .rows([.zone(), .zone(), .zone()])),
+        Layout(id: "filas", name: String(localized: "2 filas"), root: .rows([.zone(), .zone()])),
+        Layout(id: "tres-filas", name: String(localized: "3 filas"), root: .rows([.zone(), .zone(), .zone()])),
     ]
 }
 

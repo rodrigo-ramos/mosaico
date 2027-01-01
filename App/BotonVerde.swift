@@ -42,7 +42,7 @@ final class GreenButtonWatcher {
             for name in ["AXFullScreenButton", "AXZoomButton"] {
                 guard let button = AX.element(window, name), let area = AX.frame(button),
                       area.insetBy(dx: -3, dy: -3).contains(point) else { continue }
-                let app = NSRunningApplication(processIdentifier: top.pid)?.localizedName ?? "Ventana"
+                let app = NSRunningApplication(processIdentifier: top.pid)?.localizedName ?? String(localized: "Ventana")
                 return onHover(ActiveWindow(element: window, pid: top.pid, appName: app, frame: frame), area)
             }
         }

@@ -18,6 +18,7 @@ app="$work/Mosaico.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp Recursos/Info.plist "$app/Contents/Info.plist"
 cp Recursos/Mosaico.icns "$app/Contents/Resources/Mosaico.icns"
+cp -R Recursos/*.lproj "$app/Contents/Resources/"
 
 echo "Compilando…"
 if ! xcrun swiftc -swift-version 5 -O -parse-as-library -module-name Mosaico \

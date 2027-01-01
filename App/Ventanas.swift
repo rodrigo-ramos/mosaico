@@ -58,7 +58,7 @@ final class WindowManager {
         let ax = AX.app(pid)
         guard let window = AX.element(ax, "AXFocusedWindow") ?? AX.element(ax, "AXMainWindow"),
               let frame = AX.frame(window) else { return nil }
-        return ActiveWindow(element: window, pid: pid, appName: app.localizedName ?? "Ventana", frame: frame)
+        return ActiveWindow(element: window, pid: pid, appName: app.localizedName ?? String(localized: "Ventana"), frame: frame)
     }
 
     func move(_ window: ActiveWindow, to zone: UnitRect, on screen: NSScreen, gap: Double) {
