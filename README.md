@@ -41,20 +41,86 @@ Accesibilidad. Si Mosaico ya aparece activada y no responde, apágala y enciénd
 Sal de Mosaico desde su menú y mueve `Mosaico.app` a la Papelera. Los ajustes están en
 `~/Library/Application Support/Mosaico`.
 
-## Usar
+## Manual de uso
 
-| Para | Haz esto |
+### 1. Abrir el panel
+
+Hay tres formas de abrirlo:
+
+- **Botón verde:** deja el cursor sobre el botón verde de cualquier ventana. El panel aparece
+  encima del menú de macOS y se cierra solo al alejar el cursor.
+- **Atajo:** pulsa ⌃⌥M (Control + Opción + M). Se puede cambiar en el menú de opciones.
+- **Barra de menús:** haz clic en el icono de Mosaico.
+
+<img src="docs/capturas/boton-verde.png" width="306" alt="Panel de Mosaico abierto sobre el botón verde de una ventana de Finder">
+
+Para cerrarlo, pulsa Esc o haz clic fuera.
+
+### 2. Mover una ventana
+
+Con **Mover** elegido, cada miniatura es una distribución y cada rectángulo dentro de ella es una
+zona. Pulsa la zona donde quieres la ventana activa. Al pasar el cursor por una zona, Mosaico
+muestra en la pantalla dónde quedará la ventana. Abajo se lee qué ventana se va a mover.
+
+<img src="docs/capturas/panel-mover.png" width="306" alt="Panel en modo Mover con doce distribuciones">
+
+Por ejemplo, la tercera miniatura de la primera fila divide la pantalla en tercios: pulsa su
+zona de la izquierda para poner la ventana en el tercio izquierdo.
+
+### 3. Acomodar varias ventanas a la vez
+
+Con **Repartir** elegido, pulsa una miniatura completa. La ventana activa va a la primera zona y
+las siguientes ventanas visibles de esa pantalla ocupan las demás, en orden.
+
+<img src="docs/capturas/panel-repartir.png" width="306" alt="Panel en modo Repartir">
+
+### 4. Elegir pantalla o enviar al iPad
+
+Si tienes más de una pantalla, el panel muestra una fila con sus nombres. Elige una antes de
+pulsar la zona. Con el iPad como segunda pantalla (Sidecar), aparece como «iPad».
+
+### 5. Opciones
+
+El engranaje del panel, o un clic derecho en el icono de la barra de menús, abre las opciones:
+
+<img src="docs/capturas/menu-opciones.png" width="525" alt="Menú de opciones de Mosaico junto al panel">
+
+| Opción | Para qué sirve |
 | --- | --- |
-| Abrir el panel | Deja el cursor en el botón verde de una ventana, pulsa ⌃⌥M o haz clic en el icono de la barra de menús |
-| Cerrarlo | Esc o clic fuera; desde el botón verde, basta con alejar el cursor |
-| Mover una ventana | Con **Mover**, pulsa una zona de cualquier miniatura |
-| Acomodar varias | Con **Repartir**, pulsa una miniatura: la ventana activa va a la primera zona y las siguientes visibles en esa pantalla, a las demás |
-| Enviar al iPad | Con el iPad como segunda pantalla, elígelo en el panel |
-| Crear distribuciones | Engranaje > «Crear o editar distribuciones…» |
-| Cambiar espacio, atajo, botón verde o inicio automático | Engranaje del panel, o clic derecho en el icono de la barra de menús |
+| Crear o editar distribuciones… | Abre el editor |
+| Espacio entre ventanas | Sin espacio, pequeño, mediano o grande |
+| Atajo para abrir el panel | ⌃⌥M, ⌃⌥V, ⌃⌥⌘M o ⌃⌥Espacio |
+| Mostrar en el botón verde | Activa o desactiva el panel al pasar por el botón verde |
+| Abrir al iniciar sesión | Abre Mosaico al encender el Mac |
 
-En el editor, selecciona una zona, divídela en columnas o filas con los botones y arrastra las
-líneas para cambiar su tamaño. Las líneas se ajustan solas a fracciones comunes, como ⅓ o ½.
+### 6. Crear tus propias distribuciones
+
+En el editor:
+
+1. En **Editar**, deja «Nueva distribución» o elige una incluida para partir de una copia.
+2. Pulsa una zona para seleccionarla (queda en azul).
+3. Divídela con **2 columnas**, **3 columnas**, **2 filas** o **3 filas**. **Quitar zona** la une
+   con su vecina e **Igualar** deja todas las zonas del mismo tamaño.
+4. Arrastra las líneas entre zonas para cambiar su tamaño. Se ajustan solas a fracciones comunes,
+   como ⅓ o ½. Cada zona muestra su ancho y alto en porcentaje.
+5. Escribe un nombre y pulsa **Guardar**.
+
+<img src="docs/capturas/editor.png" width="660" alt="Editor de distribuciones con una zona de dos tercios y dos zonas apiladas">
+
+Tus distribuciones aparecen arriba en el panel, en «Mis distribuciones». Para borrar una, elígela
+en **Editar** y pulsa **Eliminar**.
+
+### Idiomas
+
+Mosaico usa el idioma principal de macOS si es uno de estos: español, inglés, francés, alemán,
+portugués, italiano, japonés, coreano o chino simplificado. Con cualquier otro idioma principal
+se muestra en inglés.
+
+Para probar otro idioma sin cambiar el del Mac:
+
+```bash
+open -a Mosaico --args -AppleLanguages "(fr)"
+```
 
 ## Límites conocidos
 
@@ -74,12 +140,14 @@ líneas para cambiar su tamaño. Las líneas se ajustan solas a fracciones comun
 | Atajo global | Carbon (`RegisterEventHotKey`) |
 | Inicio automático | ServiceManagement |
 | Ajustes | JSON local |
+| Idiomas | `Localizable.strings` por idioma; inglés si el del sistema no está |
 | Compilación | `swiftc`, sin proyecto de Xcode ni dependencias externas |
 
 - `Core/`: distribuciones, geometría y guardado. No depende de AppKit.
 - `App/`: panel, editor, atajo y movimiento de ventanas.
 - `Tests/`: comprobaciones de `Core/`.
-- `Recursos/`: icono e `Info.plist`.
+- `Recursos/`: icono, `Info.plist` y traducciones (`<idioma>.lproj/Localizable.strings`).
+- `docs/capturas/`: capturas del manual.
 
 Para correr las pruebas:
 

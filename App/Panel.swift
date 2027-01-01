@@ -137,12 +137,12 @@ final class PanelController: NSObject, NSWindowDelegate {
 
         // Encabezado
         let header = FlippedView(frame: .zero)
-        let mode = NSSegmentedControl(labels: ["Mover", "Repartir"], trackingMode: .selectOne, target: nil, action: nil)
+        let mode = NSSegmentedControl(labels: [String(localized: "Mover"), String(localized: "Repartir")], trackingMode: .selectOne, target: nil, action: nil)
         mode.controlSize = .small
         mode.font = NSFont.systemFont(ofSize: 11)
         mode.selectedSegment = arranging ? 1 : 0
-        mode.setToolTip("Mueve la ventana activa a la zona que pulses", forSegment: 0)
-        mode.setToolTip("Reparte la ventana activa y las siguientes en la distribución que pulses", forSegment: 1)
+        mode.setToolTip(String(localized: "Mueve la ventana activa a la zona que pulses"), forSegment: 0)
+        mode.setToolTip(String(localized: "Reparte la ventana activa y las siguientes en la distribución que pulses"), forSegment: 1)
         mode.frame = NSRect(x: margin, y: 10, width: width - margin * 2 - 28, height: 20)
         mode.onAction { [weak self, weak mode] in
             self?.arranging = mode?.selectedSegment == 1
@@ -151,8 +151,8 @@ final class PanelController: NSObject, NSWindowDelegate {
         header.addSubview(mode)
 
         let gear = NSButton(title: "", target: nil, action: nil)
-        gear.image = NSImage(systemSymbolName: "gearshape", accessibilityDescription: "Opciones")
-        gear.toolTip = "Opciones y distribuciones propias"
+        gear.image = NSImage(systemSymbolName: "gearshape", accessibilityDescription: String(localized: "Opciones"))
+        gear.toolTip = String(localized: "Opciones y distribuciones propias")
         gear.isBordered = false
         gear.frame = NSRect(x: width - margin - 20, y: 10, width: 20, height: 20)
         gear.onAction { [weak self, weak gear] in
@@ -222,8 +222,8 @@ final class PanelController: NSObject, NSWindowDelegate {
         if store.settings.custom.isEmpty {
             section("", Layout.presets)
         } else {
-            section("Mis distribuciones", store.settings.custom)
-            section("Distribuciones", Layout.presets)
+            section(String(localized: "Mis distribuciones"), store.settings.custom)
+            section(String(localized: "Distribuciones"), Layout.presets)
         }
         grid.frame = NSRect(x: 0, y: 0, width: width, height: y)
 
@@ -282,7 +282,8 @@ final class PanelController: NSObject, NSWindowDelegate {
     }
 
     private func describe(_ layoutName: String?) {
-        let idle = arranging ? "Repartir varias ventanas" : target.map { "Mover «\($0.appName)»" } ?? "Sin ventana activa"
+        let idle = arranging ? String(localized: "Repartir varias ventanas")
+            : target.map { String(localized: "Mover «\($0.appName)»") } ?? String(localized: "Sin ventana activa")
         caption?.stringValue = layoutName ?? idle
     }
 
@@ -308,13 +309,13 @@ final class PanelController: NSObject, NSWindowDelegate {
 
     private func askPermission() {
         let alert = NSAlert()
-        alert.messageText = "Mosaico necesita el permiso de Accesibilidad"
-        alert.informativeText = """
+        alert.messageText = String(localized: "Mosaico necesita el permiso de Accesibilidad")
+        alert.informativeText = String(localized: """
             macOS lo exige para mover ventanas de otras apps. En Ajustes del Sistema > \
             Privacidad y seguridad > Accesibilidad, activa Mosaico y vuelve a abrir el panel.
-            """
-        alert.addButton(withTitle: "Abrir Ajustes")
-        alert.addButton(withTitle: "Ahora no")
+            """)
+        alert.addButton(withTitle: String(localized: "Abrir Ajustes"))
+        alert.addButton(withTitle: String(localized: "Ahora no"))
         NSApp.activate(ignoringOtherApps: true)
         if alert.runModal() == .alertFirstButtonReturn,
            let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {

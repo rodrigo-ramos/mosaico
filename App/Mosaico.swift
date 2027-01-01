@@ -7,10 +7,25 @@ enum Mosaico {
     static let delegate = AppDelegate()
 
     static func main() {
+        chooseLanguage()
         let app = NSApplication.shared
         app.delegate = delegate
         app.setActivationPolicy(.accessory)
         app.run()
+    }
+
+    /// macOS elige el primer idioma de la lista del usuario que la app tenga traducido. Aquí solo
+    /// cuenta el idioma principal: si Mosaico no lo tiene, se muestra en inglés, no en el siguiente.
+    /// Se fija en el dominio de argumentos, que no se guarda en disco.
+    private static func chooseLanguage() {
+        guard let first = Locale.preferredLanguages.first else { return }
+        let available = Bundle.main.localizations
+        let match = Bundle.preferredLocalizations(from: available, forPreferences: [first]).first
+        let language = match.flatMap { available.contains($0) ? $0 : nil } ?? "en"
+        let defaults = UserDefaults.standard
+        var arguments = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
+        arguments["AppleLanguages"] = [language]
+        defaults.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain)
     }
 }
 
@@ -82,15 +97,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return sub
         }
 
-        add("Crear o editar distribuciones…", to: menu) { [weak self] in
+        add(String(localized: "Crear o editar distribuciones…"), to: menu) { [weak self] in
             self?.panel.close()
             self?.editor.show()
         }
-        let gaps = submenu("Espacio entre ventanas")
-        for (name, value) in [("Sin espacio", 0.0), ("Pequeño", 6), ("Mediano", 12), ("Grande", 20)] {
+        let gaps = submenu(String(localized: "Espacio entre ventanas"))
+        for (name, value) in [(String(localized: "Sin espacio"), 0.0), (String(localized: "Pequeño"), 6), (String(localized: "Mediano"), 12), (String(localized: "Grande"), 20)] {
             add(name, to: gaps, on: store.settings.gap == value) { [weak self] in self?.change { $0.gap = value } }
         }
-        let keys = submenu("Atajo para abrir el panel")
+        let keys = submenu(String(localized: "Atajo para abrir el panel"))
         for (i, s) in Shortcut.all.enumerated() {
             add(s.name, to: keys, on: s.name == shortcut.name) { [weak self] in
                 guard let self else { return }
@@ -99,29 +114,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         let green = store.settings.greenButton
-        add("Mostrar en el botón verde", to: menu, on: green) { [weak self] in
+        add(String(localized: "Mostrar en el botón verde"), to: menu, on: green) { [weak self] in
             self?.change { $0.greenButton = !green }
         }
         let atLogin = SMAppService.mainApp.status == .enabled
-        add("Abrir al iniciar sesión", to: menu, on: atLogin) { [weak self] in
+        add(String(localized: "Abrir al iniciar sesión"), to: menu, on: atLogin) { [weak self] in
             do {
                 if atLogin { try SMAppService.mainApp.unregister() } else { try SMAppService.mainApp.register() }
             } catch {
-                self?.warn("No se pudo cambiar el inicio automático", error.localizedDescription)
+                self?.warn(String(localized: "No se pudo cambiar el inicio automático"), error.localizedDescription)
             }
         }
         menu.addItem(NSMenuItem.separator())
-        add("Salir de Mosaico", to: menu) { NSApp.terminate(nil) }
+        add(String(localized: "Salir de Mosaico"), to: menu) { NSApp.terminate(nil) }
         return menu
     }
 
     private func change(_ edit: (inout Settings) -> Void) {
-        do { try store.update(edit) } catch { warn("No se pudieron guardar los ajustes", error.localizedDescription) }
+        do { try store.update(edit) } catch { warn(String(localized: "No se pudieron guardar los ajustes"), error.localizedDescription) }
     }
 
     private func shortcutTaken() {
-        warn("El atajo \(shortcut.name) ya lo usa otra app",
-             "Elige otro en el menú de Mosaico (clic derecho en su icono de la barra de menús).")
+        warn(String(localized: "El atajo \(shortcut.name) ya lo usa otra app"),
+             String(localized: "Elige otro en el menú de Mosaico (clic derecho en su icono de la barra de menús)."))
     }
 
     private func warn(_ title: String, _ detail: String) {

@@ -72,7 +72,7 @@ final class EditorController: NSObject, NSWindowDelegate, NSTextFieldDelegate {
     private let picker = NSPopUpButton(frame: .zero, pullsDown: false)
     private let nameField = NSTextField(string: "")
     private let canvas = CanvasView(frame: .zero)
-    private let deleteButton = NSButton(title: "Eliminar", target: nil, action: nil)
+    private let deleteButton = NSButton(title: String(localized: "Eliminar"), target: nil, action: nil)
     private var choices: [Layout] = []
     private var editingID: String?
     private var original = Layout(id: "", name: "", root: .zone())
@@ -96,7 +96,7 @@ final class EditorController: NSObject, NSWindowDelegate, NSTextFieldDelegate {
         let size = NSSize(width: 660, height: 560)
         let w = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: [.titled, .closable],
                          backing: .buffered, defer: false)
-        w.title = "Editor de distribuciones"
+        w.title = String(localized: "Editor de distribuciones")
         w.isReleasedWhenClosed = false
         w.delegate = self
         w.center()
@@ -113,28 +113,28 @@ final class EditorController: NSObject, NSWindowDelegate, NSTextFieldDelegate {
             add(b, x, y, width, 30)
         }
 
-        add(label("Editar:"), 20, 22, 60, 18)
+        add(label(String(localized: "Editar:")), 20, 22, 60, 18)
         picker.onAction { [weak self] in self?.pickerChanged() }
         add(picker, 80, 18, 260, 26)
-        add(label("Nombre:"), 360, 22, 60, 18)
-        nameField.placeholderString = "Mi distribución"
+        add(label(String(localized: "Nombre:")), 360, 22, 60, 18)
+        nameField.placeholderString = String(localized: "Mi distribución")
         add(nameField, 420, 19, 220, 24)
 
-        button("2 columnas", 20, 56, 104) { [weak self] in self?.split(.columns, 2) }
-        button("3 columnas", 124, 56, 104) { [weak self] in self?.split(.columns, 3) }
-        button("2 filas", 228, 56, 84) { [weak self] in self?.split(.rows, 2) }
-        button("3 filas", 312, 56, 84) { [weak self] in self?.split(.rows, 3) }
-        button("Quitar zona", 420, 56, 110) { [weak self] in self?.removeZone() }
-        button("Igualar", 530, 56, 110) { [weak self] in self?.canvas.root.equalize() }
+        button(String(localized: "2 columnas"), 20, 56, 104) { [weak self] in self?.split(.columns, 2) }
+        button(String(localized: "3 columnas"), 124, 56, 104) { [weak self] in self?.split(.columns, 3) }
+        button(String(localized: "2 filas"), 228, 56, 84) { [weak self] in self?.split(.rows, 2) }
+        button(String(localized: "3 filas"), 312, 56, 84) { [weak self] in self?.split(.rows, 3) }
+        button(String(localized: "Quitar zona"), 420, 56, 110) { [weak self] in self?.removeZone() }
+        button(String(localized: "Igualar"), 530, 56, 110) { [weak self] in self?.canvas.root.equalize() }
 
         add(canvas, 20, 98, 620, 388)
-        add(label("Pulsa una zona para dividirla. Arrastra las líneas para cambiar el tamaño.",
+        add(label(String(localized: "Pulsa una zona para dividirla. Arrastra las líneas para cambiar el tamaño."),
                   size: 11, color: .secondaryLabelColor), 20, 494, 620, 16)
 
         deleteButton.bezelStyle = .rounded
         deleteButton.onAction { [weak self] in self?.deleteCurrent() }
         add(deleteButton, 20, 518, 110, 30)
-        let save = NSButton(title: "Guardar", target: nil, action: nil)
+        let save = NSButton(title: String(localized: "Guardar"), target: nil, action: nil)
         save.bezelStyle = .rounded
         save.keyEquivalent = "\r"
         save.onAction { [weak self] in _ = self?.save() }
@@ -150,13 +150,13 @@ final class EditorController: NSObject, NSWindowDelegate, NSTextFieldDelegate {
         picker.removeAllItems()
         choices = store.settings.custom
         // Se agregan al menú directamente: NSPopUpButton descarta títulos repetidos.
-        picker.menu?.addItem(NSMenuItem(title: "Nueva distribución", action: nil, keyEquivalent: ""))
+        picker.menu?.addItem(NSMenuItem(title: String(localized: "Nueva distribución"), action: nil, keyEquivalent: ""))
         for layout in choices {
             picker.menu?.addItem(NSMenuItem(title: layout.name, action: nil, keyEquivalent: ""))
         }
         for layout in Layout.presets where layout.zones.count > 1 {
             choices.append(layout)
-            picker.menu?.addItem(NSMenuItem(title: "Copiar: \(layout.name)", action: nil, keyEquivalent: ""))
+            picker.menu?.addItem(NSMenuItem(title: String(localized: "Copiar: \(layout.name)"), action: nil, keyEquivalent: ""))
         }
         syncPicker()
     }
@@ -207,16 +207,16 @@ final class EditorController: NSObject, NSWindowDelegate, NSTextFieldDelegate {
     private func save() -> Bool {
         let name = nameField.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
         guard canvas.root.zones().count > 1 else {
-            message("Divide la pantalla en al menos dos zonas antes de guardar.")
+            message(String(localized: "Divide la pantalla en al menos dos zonas antes de guardar."))
             return false
         }
         let layout = Layout(id: editingID ?? UUID().uuidString,
-                            name: name.isEmpty ? "Mi distribución \(store.settings.custom.count + 1)" : name,
+                            name: name.isEmpty ? String(localized: "Mi distribución \(store.settings.custom.count + 1)") : name,
                             root: canvas.root)
         do {
             try store.save(layout)
         } catch {
-            message("No se pudo guardar: \(error.localizedDescription)")
+            message(String(localized: "No se pudo guardar: \(error.localizedDescription)"))
             return false
         }
         editingID = layout.id
@@ -228,14 +228,14 @@ final class EditorController: NSObject, NSWindowDelegate, NSTextFieldDelegate {
     private func deleteCurrent() {
         guard let id = editingID else { return }
         let alert = NSAlert()
-        alert.messageText = "¿Eliminar «\(original.name)»?"
-        alert.addButton(withTitle: "Eliminar")
-        alert.addButton(withTitle: "Cancelar")
+        alert.messageText = String(localized: "¿Eliminar «\(original.name)»?")
+        alert.addButton(withTitle: String(localized: "Eliminar"))
+        alert.addButton(withTitle: String(localized: "Cancelar"))
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         do {
             try store.delete(id: id)
         } catch {
-            return message("No se pudo eliminar: \(error.localizedDescription)")
+            return message(String(localized: "No se pudo eliminar: \(error.localizedDescription)"))
         }
         editingID = nil
         refreshPicker()
@@ -246,10 +246,10 @@ final class EditorController: NSObject, NSWindowDelegate, NSTextFieldDelegate {
     private func confirmDiscard() -> Bool {
         guard current != original else { return true }
         let alert = NSAlert()
-        alert.messageText = "¿Guardar los cambios de esta distribución?"
-        alert.addButton(withTitle: "Guardar")
-        alert.addButton(withTitle: "Cancelar")
-        alert.addButton(withTitle: "Descartar")
+        alert.messageText = String(localized: "¿Guardar los cambios de esta distribución?")
+        alert.addButton(withTitle: String(localized: "Guardar"))
+        alert.addButton(withTitle: String(localized: "Cancelar"))
+        alert.addButton(withTitle: String(localized: "Descartar"))
         switch alert.runModal() {
         case .alertFirstButtonReturn: return save()
         case .alertThirdButtonReturn: return true
